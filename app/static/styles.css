@@ -1,12 +1,16 @@
 :root{
+  color-scheme:light;
   --bg:#f4f6f8; --card:#ffffff; --text:#1c2733; --muted:#5b6b7a; --line:#e3e8ee; --accent:#0f766e; --accent-ink:#ffffff;
   --low:#16a34a; --mid:#d97706; --high:#dc2626; --raise:#e4572e; --lower:#0f766e; --info:#e8f1fb; --warn:#fff7e6; --warn-line:#f0c36d;
   --err:#fdecec; --err-line:#f1a7a7; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
 }
+/* Dark theme: follows the device setting unless the visitor picked a theme with the header button (data-theme on <html>). */
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1720; --card:#17212c; --text:#e6edf3; --muted:#9bacbb; --line:#27343f; --accent:#2dd4bf; --accent-ink:#06201d;
+  :root:not([data-theme="light"]){ color-scheme:dark; --bg:#0f1720; --card:#17212c; --text:#e6edf3; --muted:#9bacbb; --line:#27343f; --accent:#2dd4bf; --accent-ink:#06201d;
     --info:#16283a; --warn:#2c2410; --warn-line:#8a6a1c; --err:#331a1a; --err-line:#7d3434; --shadow:none; --raise:#ff7a55; --lower:#2dd4bf; }
 }
+:root[data-theme="dark"]{ color-scheme:dark; --bg:#0f1720; --card:#17212c; --text:#e6edf3; --muted:#9bacbb; --line:#27343f; --accent:#2dd4bf; --accent-ink:#06201d;
+    --info:#16283a; --warn:#2c2410; --warn-line:#8a6a1c; --err:#331a1a; --err-line:#7d3434; --shadow:none; --raise:#ff7a55; --lower:#2dd4bf; }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
@@ -87,5 +91,19 @@ details>summary{cursor:pointer;font-weight:600}
 @media print{.form-card,.actions,.top .badge,.example-pick{display:none}.layout{display:block}.card{box-shadow:none}}
 .credit{display:flex;align-items:center;gap:.7rem;margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
 .credit a{color:var(--muted);display:inline-flex;transition:color .15s}
-.credit a:hover,.credit a:focus-visible{color:var(--accent)}/* The HTML "hidden" attribute must always win, even over classes that set display (e.g. .placeholder, .alert). */
+.credit a:hover,.credit a:focus-visible{color:var(--accent)}
+/* The HTML "hidden" attribute must always win, even over classes that set display (e.g. .placeholder, .alert). */
 [hidden]{display:none!important}
+
+/* Theme button in the header: shows the moon in light mode and the sun in dark mode. */
+.top-right{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.theme-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;padding:0}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-toggle .sun{display:none}
+:root[data-theme="dark"] .theme-toggle .sun{display:block}
+:root[data-theme="dark"] .theme-toggle .moon{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .theme-toggle .sun{display:block}
+  :root:not([data-theme="light"]) .theme-toggle .moon{display:none}
+}
